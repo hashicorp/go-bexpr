@@ -27,6 +27,14 @@ type expressionTest struct {
 }
 
 var evaluateTests map[string]expressionTest = map[string]expressionTest{
+	"Nil selector value": {
+		map[string]interface{}{"foo": nil},
+		[]expressionCheck{
+			{expression: `foo matches "x"`, result: false},
+			{expression: `foo not matches "x"`, result: true},
+			{expression: `foo is nil`, result: true},
+		},
+	},
 	"Flat Struct": {
 		testFlatStruct{
 			Int:         -1,
