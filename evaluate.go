@@ -71,6 +71,10 @@ func derefType(rtype reflect.Type) reflect.Type {
 }
 
 func doMatchMatches(expression *grammar.MatchExpression, value reflect.Value) (bool, error) {
+	// A nil value has no string representation to match against.
+	if !value.IsValid() {
+		return false, nil
+	}
 	if !value.Type().ConvertibleTo(byteSliceTyp) {
 		return false, fmt.Errorf("value of type %s is not convertible to []byte", value.Type())
 	}
